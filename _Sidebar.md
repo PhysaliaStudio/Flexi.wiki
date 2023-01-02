@@ -2,3 +2,4 @@
 - Getting Started
   - [1. Build your environment](https://github.com/PhysaliaStudio/Flexi/wiki/1.-Build-your-environment)
   - [2. Runtime Usage](https://github.com/PhysaliaStudio/Flexi/wiki/2.-Runtime-Usage)
+  - [API Summary](https://github.com/PhysaliaStudio/Flexi/wiki/API-Summary)
