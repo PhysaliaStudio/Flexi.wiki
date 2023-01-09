@@ -7,7 +7,7 @@
     ```
     {
       "dependencies": {
-        "studio.physalia.flexi": "https://github.com/PhysaliaStudio/Flexi.git#0.7.0"
+        "studio.physalia.flexi": "https://github.com/PhysaliaStudio/Flexi.git#v0.7.0"
       }
     }
     ```
