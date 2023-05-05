@@ -1,13 +1,13 @@
 -   **Using Git URL (`manifest.json`)**
 
-    - This method is sufficient for reference and learning, but not good for production.
-    - Note that you need to have Git installed in your system.
-    - Note that embedded Git, like Fork or SourceTree use as default, is not considered in the system.
+    - See [Git dependencies](https://docs.unity3d.com/Manual/upm-git.html)
+    - Note that you need to have Git installed in your system. The embedded Git, like Fork or SourceTree use as default, is not considered in the system.
+    - This method is sufficient for reference and learning. It's not good for production, because not every member have Git installed in their system.
     
     ```
     {
       "dependencies": {
-        "studio.physalia.flexi": "https://github.com/PhysaliaStudio/Flexi.git#v0.7.0"
+        "studio.physalia.flexi": "https://github.com/PhysaliaStudio/Flexi.git#v0.8.0"
       }
     }
     ```
