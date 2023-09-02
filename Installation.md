@@ -1,4 +1,11 @@
--   **Using Git URL (`manifest.json`)**
+-   **Download as embedded package (Recommended)**
+
+    1. Download and unzip. Choose the tagged version for stable.
+    2. Copy the folder `../Packages/studio.physalia.flexi/` to your project.
+
+    - Note any package that appears under your project’s `Packages` folder is embedded in that project. See [Embedded dependencies](https://docs.unity3d.com/Manual/upm-embed.html)
+    
+-   **Using Git URL (`manifest.json`) (Not recommended)**
 
     - See [Git dependencies](https://docs.unity3d.com/Manual/upm-git.html)
     - Note that you need to have Git installed in your system. The embedded Git, like Fork or SourceTree use as default, is not considered in the system.
