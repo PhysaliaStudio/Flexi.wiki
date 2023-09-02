@@ -8,6 +8,10 @@ Define your ability owner by deriving from `Actor`, ex. units, cards, etc.
 public class Unit : Actor
 {
     private readonly UnitData unitData;
+    
+    private int _health;
+    
+    public int Health { get => _health; set => _health = value; }
 
     public Unit(UnitData unitData, AbilitySystem abilitySystem) : base(abilitySystem)
     {
@@ -16,11 +20,26 @@ public class Unit : Actor
 }
 
 // Specify stats and starting values you need
-unit.AddStat(StatId.HEALTH, 100);
+unit.Health = 100;
 unit.AddStat(StatId.ATTACK, 10);
 
-// Create ability instances
-Ability ability = unit.AppendAbility(abilityAsset);
+// Setup ability data
+// Normally you only need to append for index 0, below is just example.
+AbilityData abilityData = abilityAsset.Data;
+for (var groupIndex = 0; groupIndex < abilityData.graphGroups.Count; groupIndex++)
+{
+    // Save the source data to tell the system that this actor has this ability.
+    AbilityDataSource abilityDataSource = abilityData.CreateDataSource(groupIndex);
+    var container = new AbilityDataContainer { DataSource = abilityDataSource };
+    unit.AppendAbilityDataContainer(container);
+
+    // Explicitly cache the abilities in pools if necessary.
+    // Normally you should because instantiating abilities is really expansive.
+    if (!abilitySystem.HasAbilityPool(abilityDataSource))
+    {
+        abilitySystem.CreateAbilityPool(abilityDataSource, 2);
+    }
+}
 ```
 
 ### Customize Contexts
@@ -69,7 +88,7 @@ public class DamageNode : ProcessNode
         var value = valuePort.GetValue();
         for (var i = 0; i < targets.Count; i++)
         {
-            targets[i].ModifyStat(StatId.HEALTH, -value);
+            targets[i].Health -= value;
         }
 
         EnqueueEvent(new DamageEvent
@@ -88,13 +107,16 @@ public class DamageNode : ProcessNode
 
 Run your abilities with the following API:
 
-- `bool AbilitySystem.TryEnqueueAndRunAbility(ability/ies, eventContext)`
-- `bool AbilitySystem.TryEnqueueAbility(ability/ies, eventContext)` + `void AbilitySystem.Run()`
+- `bool AbilitySystem.TryEnqueueAbility(Actor, IEventContext)`
+- `bool AbilitySystem.TryEnqueueAbility(AbilityDataContainer, IEventContext)`
+- `bool AbilitySystem.TryEnqueueAbility(List<AbilityDataContainer>, IEventContext)`
+- `void AbilitySystem.Run()`
 
 **Example**
 
 ```csharp
-bool success = abilitySystem.TryEnqueueAndRunAbility(unit.Abilitiees, eventContext);
+_ = abilitySystem.TryEnqueueAbility(unit, eventContext);
+abilitySystem.Run();
 ```
 
 ### Handle Context Events
@@ -116,10 +138,10 @@ There are some events you should register or implement.
     // Iterate each unit to chain more abilities
     private void ResolveEvent(IEventContext context)
     {
-        abilitySystem.TryEnqueueAbility(heroUnit.Abilities, context);
+        abilitySystem.TryEnqueueAbility(heroUnit, context);
         for (var i = 0; i < enemyUnits.Count; i++)
         {
-            abilitySystem.TryEnqueueAbility(enemyUnits[i].Abilities, context);
+            _ = abilitySystem.TryEnqueueAbility(enemyUnits[i], context);
         }
     }
     ```
