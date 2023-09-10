@@ -1,4 +1,10 @@
--   **Download as embedded package (Recommended)**
+-   **Download and Export unitypackage (Recommended)**
+    1. Donwload and unzip. Choose the tagged version for stable.
+    2. Open this Unity project (in 2021.3+).
+    3. Export the package with `Tools/Export UnityPackage`. This excludes unnecessary assets.
+    4. Then you can import this to your project.
+
+-   **Download as embedded package**
 
     1. Download and unzip. Choose the tagged version for stable.
     2. Copy the folder `../Packages/studio.physalia.flexi/` to your project.
@@ -14,7 +20,7 @@
     ```
     {
       "dependencies": {
-        "studio.physalia.flexi": "https://github.com/PhysaliaStudio/Flexi.git?path=/Packages/studio.physalia.flexi#v0.9.0"
+        "studio.physalia.flexi": "https://github.com/PhysaliaStudio/Flexi.git?path=/Packages/studio.physalia.flexi#v0.10.0"
       }
     }
     ```
