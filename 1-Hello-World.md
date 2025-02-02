@@ -67,7 +67,7 @@ public class Test : MonoBehaviour
         _core = builder.Build();
 
         // Pre-load abilities
-        //_core.LoadAbility(_asset.Data);
+        //_core.LoadAbilityAll(_asset.Data);
 
         _container = new DefaultAbilityContainer(_asset.Data, 0);
     }
@@ -90,5 +90,5 @@ public class Test : MonoBehaviour
 **Preloading ability**
 
 1. When you press Space key at first time, you might see a warning log about performance. Let's handle it.
-2. Back to the `Test` class. Uncomment the line of `_core.LoadAbility(_asset.Data);`
+2. Back to the `Test` class. Uncomment the line of `_core.LoadAbilityAll(_asset.Data);`
 3. Play again. Since we have preloaded, the warning log should disappear.
